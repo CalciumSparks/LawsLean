@@ -1,6 +1,6 @@
 [package]
 name = "lawslean"
-version = "1.1.0"
+version = "1.7.0"
 edition = "2021"
 description = "Deterministic rigor and normative-conflict-candidate verifier for Chinese legal corpora"
 license = "MIT"

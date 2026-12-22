@@ -1,0 +1,25 @@
+<!-- Akoma Ntoso-lite example (P5): minimal act/article XML imported into LawCore -->
+<act eId="sample-act" authority="国务院" version="2024-1">
+  <article eId="art-10" effectiveFrom="2024-01-01" effectiveTo="">
+    <scope>全国</scope>
+    <subject>用人单位</subject>
+    <action>提交</action>
+    <object>年度报告</object>
+    <condition>每年三月前</condition>
+    <deontic>required</deontic>
+    <priorityOver></priorityOver>
+    <defeats></defeats>
+    <interpRef>vague:及时</interpRef>
+  </article>
+  <article eId="art-11" effectiveFrom="2024-01-01" effectiveTo="">
+    <scope>全国</scope>
+    <subject>用人单位</subject>
+    <action>提交</action>
+    <object>年度报告</object>
+    <condition>每年三月前</condition>
+    <deontic>forbidden</deontic>
+    <priorityOver></priorityOver>
+    <defeats>REPORT_DUTY</defeats>
+    <interpRef></interpRef>
+  </article>
+</act>

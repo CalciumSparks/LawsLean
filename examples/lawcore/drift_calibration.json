@@ -1,0 +1,27 @@
+{
+  "interpretations": [
+    {
+      "key": "vague:及时",
+      "term": "及时",
+      "binding": "within(3d)",
+      "roundtripCertified": false,
+      "nliDrift": 0.62,
+      "quorumModels": [],
+      "sourceEids": ["art-10"],
+      "version": "2024-1",
+      "effectiveFrom": "2024-01-01",
+      "effectiveTo": null
+    }
+  ],
+  "certs": [
+    {
+      "interpretation": "vague:及时",
+      "equivalent": false,
+      "stage": "T1->T2->T3",
+      "nliDrift": 0.62
+    }
+  ],
+  "quorumModels": [],
+  "driftStats": {"vague:及时": 0.62},
+  "nonVacuityWitness": []
+}

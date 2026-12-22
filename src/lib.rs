@@ -1,18 +1,24 @@
 pub mod archive;
 pub mod audit;
 pub mod audit_result;
+pub mod calibrate;
 pub mod conflict;
 pub mod corpus;
+pub mod diff;
 pub mod extract;
+pub mod import;
 pub mod jsonl;
 pub mod kernel;
 pub mod lawcore;
 pub mod lawcore_cli;
+pub mod ldsl;
 pub mod lexicon;
 pub mod lexlang;
 pub mod model;
 pub mod normalize;
+pub mod phase_cli;
 pub mod report;
+pub mod roundtrip;
 pub mod rules;
 pub mod schema;
 

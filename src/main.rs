@@ -4,6 +4,7 @@ use std::process::ExitCode;
 
 use lawslean::corpus::{run_corpus_parse, CorpusOptions};
 use lawslean::lawcore_cli::{run_lawcore_audit, LawCoreAuditOptions};
+use lawslean::phase_cli::{run_calibrate, run_diff, run_dsl, run_import, run_roundtrip};
 use lawslean::{run_verify, VerifyOptions};
 
 fn usage() -> &'static str {
@@ -166,17 +167,33 @@ fn main() -> ExitCode {
             }
         }
         "lawcore" => {
-            if args.len() < 2 || args[1] != "audit" {
-                eprintln!("E_ARGS expected 'lawcore audit'\n\n{}", usage());
-                return ExitCode::from(2);
-            }
-            match parse_lawcore_audit(&args[2..]) {
-                Ok(opts) => {
-                    let code = run_lawcore_audit(&opts);
-                    ExitCode::from(code as u8)
-                }
-                Err(e) => {
-                    eprintln!("E_ARGS {e}\n\n{}", usage());
+            let sub = args.get(1).map(|s| s.as_str()).unwrap_or("");
+            let rest = if args.len() > 2 {
+                &args[2..]
+            } else {
+                &args[..0]
+            };
+            match sub {
+                "audit" => match parse_lawcore_audit(rest) {
+                    Ok(opts) => {
+                        let code = run_lawcore_audit(&opts);
+                        ExitCode::from(code as u8)
+                    }
+                    Err(e) => {
+                        eprintln!("E_ARGS {e}\n\n{}", usage());
+                        ExitCode::from(2)
+                    }
+                },
+                "dsl" => ExitCode::from(run_dsl(rest) as u8),
+                "calibrate" => ExitCode::from(run_calibrate(rest) as u8),
+                "roundtrip" => ExitCode::from(run_roundtrip(rest) as u8),
+                "import" => ExitCode::from(run_import(rest) as u8),
+                "diff" => ExitCode::from(run_diff(rest) as u8),
+                other => {
+                    eprintln!(
+                        "E_ARGS unknown lawcore subcommand '{other}' (expected audit|dsl|calibrate|roundtrip|import|diff)\n\n{}",
+                        usage()
+                    );
                     ExitCode::from(2)
                 }
             }

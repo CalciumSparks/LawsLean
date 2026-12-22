@@ -1,0 +1,35 @@
+/- L1 controlled legal DSL example (P0 acceptance):
+   two norms on the same subject/action with opposite polarity;
+   the exception norm defeats the duty norm deterministically. -/
+
+norm REPORT_DUTY where
+  eid := "art-10"
+  version := "2024-1"
+  authority := "国务院"
+  effectiveFrom := 2024-01-01
+  effectiveTo := ∞
+  scope := "全国"
+  subject := "用人单位"
+  action := "提交"
+  object := "年度报告"
+  condition := "每年三月前及时提交"
+  deontic := required
+  priorityOver :=
+  defeats :=
+  interpRef := vague:及时
+
+norm REPORT_EXCEPTION where
+  eid := "art-11"
+  version := "2024-1"
+  authority := "国务院"
+  effectiveFrom := 2024-01-01
+  effectiveTo := ∞
+  scope := "全国"
+  subject := "用人单位"
+  action := "提交"
+  object := "年度报告"
+  condition := "每年三月前及时提交"
+  deontic := forbidden
+  priorityOver :=
+  defeats := REPORT_DUTY
+  interpRef :=
