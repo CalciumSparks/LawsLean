@@ -92,6 +92,27 @@ D1–D5：`D1` 悬空引用/未定义术语；`D2` 无优先级多例外重叠�
 
 示例 fixture：`examples/lawcore/clean_core.json`（含 `defeats` 的例外，默认 calculus 唯一化解 → `rigorous`，退出码 0）、`examples/lawcore/defective_core.json`（同键 required/forbidden 无优先级 → `defective` D2+D4，退出码 1）。`--pending-d5 <eid>` 标记未收敛标定项。
 
+### RoadMap Phase CLI（P0–P5）
+
+```bash
+# P0 L1 受控法律 DSL：norm 声明 → LawCore JSON（sourceRef/eId/优先级/例外/interpRef）
+./target/release/lawslean lawcore dsl examples/lawcore/report_duty.ldsl --json-out core.json
+# P2 L3.0/L3.1 标定：模糊词（合理/及时/严重/…）→ 封闭 DecidablePred 候选（未冻结）
+./target/release/lawslean lawcore calibrate core.json --json-out cal.json
+# P3 L3.2/L3.4 roundtrip 闭环：修复绑定 + 冻结 + 等价证书；空集/未收敛 → D5
+./target/release/lawslean lawcore roundtrip core.json --calibration cal.json --max-iters 3
+# P5 权威编码源适配：Akoma Ntoso-lite XML → LawCore
+./target/release/lawslean lawcore import examples/lawcore/sample_act.xml --json-out act.json
+# P4 修订回归 diff：两版 LawCore 的 added/removed/changed
+./target/release/lawslean lawcore diff old.json new.json
+```
+
+- `dsl` 语法：`norm <Ident> where` + 缩进 `field := value`（`eid/version/authority/effectiveFrom/effectiveTo/scope/subject/action/object/condition/deontic/priorityOver/defeats/interpRef`），`--` 与 `/- … -/` 注释；诊断带 1 基行号。
+- `calibrate`：`VAGUE_TERMS` 27 个中文法律模糊词，键 `vague:{term}@{eid}`，绑定 `closed({term})`，`roundtripCertified=false`。
+- `roundtrip`：`close_roundtrip` 迭代修复（T1/T2/T3 stage）→ 证书 `equivalent=true`；`nliDrift` 阈值 0.5；未收敛/空集报 `D5CalibrationDrift` 并保持未冻结。
+- `import`：手写 XML 扫描器解析 `<act><article>`，属性继承 `version/authority`，缺 `<deontic>`/`eId` 报错。
+- `diff`：按 norm id 比对，输出 `NormChange{id,kind,eids,detail}`（added/removed/changed），有变化退出码 1。
+
 ### 退出码
 
 | 码 | 含义 |
