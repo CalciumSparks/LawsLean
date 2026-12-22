@@ -1,0 +1,42 @@
+{
+  "norms": [
+    {
+      "id": "DUTY_A",
+      "sourceRef": {
+        "eid": "art-20",
+        "version": "2024-1",
+        "effectiveFrom": "2024-01-01",
+        "effectiveTo": null,
+        "authority": "国务院"
+      },
+      "scope": "全国",
+      "subject": "经营者",
+      "action": "披露",
+      "object": "财务信息",
+      "condition": "年度审计后",
+      "deontic": "required",
+      "priorityOver": [],
+      "defeats": [],
+      "interpRef": []
+    },
+    {
+      "id": "BAN_B",
+      "sourceRef": {
+        "eid": "art-21",
+        "version": "2024-1",
+        "effectiveFrom": "2024-01-01",
+        "effectiveTo": null,
+        "authority": "国务院"
+      },
+      "scope": "全国",
+      "subject": "经营者",
+      "action": "披露",
+      "object": "财务信息",
+      "condition": "年度审计后",
+      "deontic": "forbidden",
+      "priorityOver": [],
+      "defeats": [],
+      "interpRef": []
+    }
+  ]
+}

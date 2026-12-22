@@ -1,0 +1,30 @@
+{
+  "adjudicatedPairs": 595,
+  "blockers": [],
+  "builderCounts": {
+    "caseFrames": 254837,
+    "enumerationFrames": 62475,
+    "incompleteContextUnits": 4977,
+    "selfContainedUnits": 836777,
+    "sentences": 2813973,
+    "units": 1154089
+  },
+  "conflicts": [],
+  "distinctNormKeys": 929462,
+  "elapsedMs": 46601,
+  "excludedByReason": {
+    "DIFFERENT_CONDITION": 158,
+    "DIFFERENT_OBJECT": 37,
+    "DIFFERENT_SCOPE": 400
+  },
+  "filesScanned": 6,
+  "generatedAtUnix": 1797948112,
+  "inputDir": ".",
+  "invalidBounds": 0,
+  "kernel": "lawslean-shared-kernel-v2",
+  "kernelConflicts": 0,
+  "normUnitsIndexed": 929564,
+  "rowsEmptyArticle": 43935,
+  "rowsParsed": 1615596,
+  "rowsScanned": 1615596
+}

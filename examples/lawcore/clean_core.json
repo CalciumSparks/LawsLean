@@ -1,0 +1,42 @@
+{
+  "norms": [
+    {
+      "id": "REPORT_DUTY",
+      "sourceRef": {
+        "eid": "art-10",
+        "version": "2024-1",
+        "effectiveFrom": "2024-01-01",
+        "effectiveTo": null,
+        "authority": "国务院"
+      },
+      "scope": "全国",
+      "subject": "用人单位",
+      "action": "提交",
+      "object": "年度报告",
+      "condition": "每年三月前",
+      "deontic": "required",
+      "priorityOver": [],
+      "defeats": [],
+      "interpRef": []
+    },
+    {
+      "id": "REPORT_EXCEPTION",
+      "sourceRef": {
+        "eid": "art-11",
+        "version": "2024-1",
+        "effectiveFrom": "2024-01-01",
+        "effectiveTo": null,
+        "authority": "国务院"
+      },
+      "scope": "全国",
+      "subject": "用人单位",
+      "action": "提交",
+      "object": "年度报告",
+      "condition": "每年三月前",
+      "deontic": "forbidden",
+      "priorityOver": [],
+      "defeats": ["REPORT_DUTY"],
+      "interpRef": []
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[package]
+name = "lawslean"
+version = "1.1.0"
+edition = "2021"
+description = "Deterministic rigor and normative-conflict-candidate verifier for Chinese legal corpora"
+license = "MIT"
+
+[lib]
+name = "lawslean"
+path = "src/lib.rs"
+
+[[bin]]
+name = "lawslean"
+path = "src/main.rs"
+
+[dependencies]
+csv = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

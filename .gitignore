@@ -1,0 +1,9 @@
+/target/
+/.tools/
+/work/
+/dist/
+__pycache__/
+*.pyc
+/lean4/
+/*.zip
+/kernel32.dll

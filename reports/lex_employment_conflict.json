@@ -1,0 +1,23 @@
+{
+  "language": "LexLean",
+  "version": "0.1.0",
+  "source": ".\\examples\\lexlean\\employment_conflict.lex",
+  "status": "VERIFIED_CONFLICT",
+  "norms": 2,
+  "explicit_theorems_checked": 1,
+  "auto_proofs_checked": 0,
+  "conflicts": [
+    {
+      "kind": "required_vs_forbidden",
+      "left": "R1_RecordDuty",
+      "right": "R2_RecordBan",
+      "canonical_key": "示例省\u001f用人单位\u001f保存\u001f工资支付台账\u001f劳动关系存续期间",
+      "overlap_start": "2024-06-01",
+      "overlap_end": "2024-12-31",
+      "proof": "theorem R1_conflicts_R2 := by deontic_conflict R1_RecordDuty R2_RecordBan (kernel checked)",
+      "explicit_theorem": "R1_conflicts_R2",
+      "message": "LexLean 内核已证实：norm R1_RecordDuty (required) 与 norm R2_RecordBan (forbidden) 规范键相同、义务极性相反且有效期重叠"
+    }
+  ],
+  "diagnostics": []
+}

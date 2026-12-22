@@ -1,0 +1,17 @@
+{
+  "language": "LexLean",
+  "version": "0.1.0",
+  "source": ".\\examples\\lexlean\\invalid_proof.lex",
+  "status": "INVALID",
+  "norms": 2,
+  "explicit_theorems_checked": 1,
+  "auto_proofs_checked": 0,
+  "conflicts": [],
+  "diagnostics": [
+    {
+      "stage": "kernel",
+      "line": 27,
+      "message": "theorem FalseClaim rejected by kernel: norm 'A_ConditionOne' and norm 'B_ConditionTwo' do not have the same canonical normative key"
+    }
+  ]
+}

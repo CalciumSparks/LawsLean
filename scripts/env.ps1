@@ -1,0 +1,9 @@
+$ErrorActionPreference = 'Stop'
+$Root = Split-Path -Parent $PSScriptRoot
+$Tools = Join-Path $Root '.tools'
+$env:RUSTUP_HOME = Join-Path $Tools 'rustup'
+$env:CARGO_HOME = Join-Path $Tools 'cargo'
+$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-gnu'
+$env:Path = (Join-Path $env:CARGO_HOME 'bin') + ';' + $env:Path
+$selfContained = Join-Path $env:RUSTUP_HOME 'toolchains\stable-x86_64-pc-windows-gnu\lib\rustlib\x86_64-pc-windows-gnu\bin\self-contained'
+if (Test-Path -LiteralPath $selfContained) { $env:Path = $selfContained + ';' + $env:Path }

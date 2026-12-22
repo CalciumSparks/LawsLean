@@ -1,0 +1,11 @@
+{
+  "language": "LexLean",
+  "version": "0.1.0",
+  "source": ".\\examples\\lexlean\\scoped_consistent.lex",
+  "status": "NONE_VERIFIED",
+  "norms": 3,
+  "explicit_theorems_checked": 0,
+  "auto_proofs_checked": 0,
+  "conflicts": [],
+  "diagnostics": []
+}
