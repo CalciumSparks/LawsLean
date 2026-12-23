@@ -1,13 +1,16 @@
-# LawsLean v1.1
+# LawsLean
 
 LawsLean 是一个以 **Rust** 为构建与验证核心、面向中文法律文本的 **形式化优先（formalization-first）** 验证器：
 
 1. 先把拆分后的原始法条段落重写成结构化的规范帧（列举整框、分情形条件分支、自包含句）；
 2. 只在完整规范帧之间比较规范剩余文本与道义极性，生成未排除候选；
 3. 旧版句级字面误报进入“已排除的语境差异（非冲突）”清单，不参与候选与矛盾结论；
-4. 内置受 Lean 4 启发的 **LexLean** 法律形式化语言及内核，可对原文重写后的规范给出机器检查的冲突证明。
+4. 内置受 Lean 4 启发的 **LexLean** 法律形式化语言及内核，可对原文重写后的规范给出机器检查的冲突证明；
+5. 以 **L0–L7 分层架构**（Akoma Ntoso 溯源 → 受控 DSL → LawCore IR → 标定 → 判定 → 消解 → 极小内核 → 报告）交付 `rigorous / defective / rejected` 三态 `AuditResult` 与 D1–D5 缺陷类。
 
-## 当前真实数据运行结论（v1.1.0）
+当前版本：**v1.7.0**（RoadMap P0–P5 全部完成，滚动发布见 [GitHub Releases](https://github.com/CalciumSparks/LawsLean/releases)）。License：MIT（见 [LICENSE](LICENSE)）。
+
+## 当前真实数据运行结论（全量语料，v1.7.0）
 
 ```text
 rigor=FAIL (hard_errors=61, warnings/reviews=5465) | conflict=NONE_VERIFIED (verified=0, candidates=0, suppressed=2) | exit=1
@@ -55,6 +58,12 @@ cargo run --release --locked -- lex check examples/lexlean/employment_conflict.l
 ```
 
 归档层按能力选择工具：ZIP 与 RAR 各自使用支持对应格式的可执行文件（优先 `7zz`/`7z`，其次 `bsdtar`；ZIP 还可回退 `unzip`，RAR 可回退 `unrar`），不再假设单一 7-Zip 通吃两种格式。`--seven-zip`/`LAWSLEAN_7Z` 指定优先工具；若无 RAR 解码能力，自动回退到 `bsdtar`。
+
+## CI/CD 与滚动 Release
+
+- `.github/workflows/ci.yml`：push / PR / tag 触发 `cargo build --locked`、`cargo test --locked` 与 release 构建。
+- `.github/workflows/release.yml`：推送 `v*` 标签时构建并产出 `lawslean-<tag>-x86_64-unknown-linux-gnu.tar.gz`，随 `LICENSE`、`README.md` 自动创建 GitHub Release。
+- 滚动发布：`v1.1.0`（基线）→ `v1.2.0`（P0 L1 DSL）→ `v1.3.0`（P1 LawCore）→ `v1.4.0`（P2 标定）→ `v1.5.0`（P3 Roundtrip）→ `v1.6.0`（P4 Diff）→ `v1.7.0`（P5 XML 导入）。路线与验收见 [ROADMAP.md](ROADMAP.md)。
 
 ### 新内核全语料解析
 
@@ -140,20 +149,28 @@ src/
   corpus.rs       共享内核全语料解析（kernel parse）
   kernel.rs       共享可信内核：规范键、道义极性、半开区间、冲突证明
   lawcore.rs      L2 LawCore IR：Norm（sourceRef/priority/defeats/interpRef）、良构性拒收、default calculus 唯一解/⊗
+  ldsl.rs         L1 受控法律 DSL：syntax→macro→elab 编译为 LawCore（诊断带行号）
+  calibrate.rs    L3.0/L3.1 确定性标定器：模糊词 → 封闭 DecidablePred 候选
+  roundtrip.rs    L3.2/L3.4 Roundtrip 闭环：修复 + 冻结 + 等价证书；未收敛 → D5
+  import.rs       L5 权威编码源适配：Akoma Ntoso-lite XML → LawCore
+  diff.rs         P4 修订回归：两版 LawCore 的 added/removed/changed
   audit_result.rs L6 AuditResult 三态（rigorous/defective/rejected）、D1–D5 缺陷、标定证书与 kernel 签核
   lawcore_cli.rs  `lawcore audit` CLI：AuditResult JSON 写出
+  phase_cli.rs    `lawcore dsl|calibrate|roundtrip|import|diff` CLI 接线
   rules.rs        规则包评估与规范化冲突结果
   lexlang.rs      LexLean 解析、类型检查与内核证明检查
   report.rs       JSON/Markdown/CSV 报告
+.github/workflows/ ci.yml（push/PR/tag 构建+测试）、release.yml（tag → 构建 + 归档 + GitHub Release）
 scripts/          lawslean.sh（Fedora/WSL）
-tests/            audit_fixture.rs / rules_fixture.rs / report_contract.rs / lexlang_cli.rs / lawcore_audit_cli.rs
+tests/            audit_fixture.rs / rules_fixture.rs / report_contract.rs / lexlang_cli.rs / lawcore_audit_cli.rs / phase_cli.rs
 examples/lexlean/ 四个 .lex 示例（合成冲突/无冲突/错误证明/原文语境区分重写）
-examples/lawcore/ clean_core.json / clean_calibration.json / defective_core.json（AuditResult 样例）
+examples/lawcore/ clean_core.json / clean_calibration.json / defective_core.json / report_duty.ldsl / sample_act.xml / drift_calibration.json
+ROADMAP.md        RoadMap P0–P5 状态与验收
 target/release/lawslean Fedora release 构建产物
 reports/          全量报告、排除项 CSV 与 LexLean JSON 结果
 ```
 
-## 形式化优先流程（v1.1 核心变化）
+## 形式化优先流程（v1.1 核心设计，延续至 v1.7）
 
 ```text
 原法条拆分段落（split_paragraph.jsonl，先解码字面 \n）
@@ -337,7 +354,8 @@ cargo run --release --locked -- verify --input . --out work/lex_verify_demo --le
 
 ## 测试与验证记录
 
-- Fedora 45 / Rust 1.100 的 `cargo test --locked`：**75 项**全部通过（库单元 63、集成 12）。
+- Fedora 45 / Rust 1.100 的 `cargo test --locked`：**139 项**全部通过（库单元 117、集成 22）。
+- RoadMap P0–P5（v1.2.0–v1.7.0）：`lawcore dsl`（L1 DSL）、`lawcore calibrate`（L3 标定）、`lawcore roundtrip`（L3.2 闭环）、`lawcore import`（P5 XML 适配）、`lawcore diff`（P4 修订回归）全部实现并 CLI 端到端验证；`examples/lawcore/` 含各 Phase 示例夹具。
 - 内核全量确定性裁决（2026-12-22，`reports/kernel_parse_report.json`）：同主题反极性配对 595 组，已证实冲突 0、排除项 `DIFFERENT_SCOPE` 400 / `DIFFERENT_CONDITION` 158 / `DIFFERENT_OBJECT` 37；无“待复核候选”，每组均给出冲突证明或排除原因码。
 - Fedora 45 真实全量验证（2026-12-22，`bsdtar` 解 RAR5）：`rigor=FAIL (hard_errors=61, warnings/reviews=5465)`、`conflict=NONE_VERIFIED (verified=0, candidates=0, suppressed=2)`，与 Windows 基线逐项一致；`--lex examples/lexlean/employment_conflict.lex` 时 `conflict=VERIFIED_CONFLICT (verified=1)`。
 - 本轮 Rust 重构：抽出共享可信内核 `kernel.rs`（规则包与 LexLean 共用规范键/极性/半开区间冲突证明）、逐句规范抽取与索引存储分离、复用缓冲的 JSONL 读取器、按格式能力解析的归档工具层（ZIP/RAR 各自选择 `7z`/`bsdtar`/`unzip`/`unrar`）；报告格式与算法版本仍为 schema 1.1 / contextual-frame-v2。
